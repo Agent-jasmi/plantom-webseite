@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PLANTOM Steuerungsbüro – Bauleitung & Projektsteuerung</title>
@@ -62,6 +65,11 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rg
 .hero .rule{width:90px;height:2px;background:var(--gold);margin:1.8rem auto}
 .hero p.lead{margin-inline:auto}
 .actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.hero-slogan { font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 400; color: #d5d8dd; text-align:center; letter-spacing: 0.06em; line-height:1.6; margin: 1.5rem auto 1rem; max-width: 750px; 
+  -webkit-text-fill-color:#d5d8dd; text-transform:none;font-family: 'Montserrat', sans-serif;}
+.hero-slogan::after {display:none;}
+.hero .lead {font-size: 1rem; color: #9299a3; max-width: 650px; margin: 0 auto; line-height: 1.7;}
+.hero h1 .gold-letter {background: linear-gradient(180deg, #f5dc95 0%, #c9a24b 55%, #a67c28 100%); -webkit-background-clip:text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.1em; display: inline-block;}
 
 /* Karten */
 .grid{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:2.5rem}
@@ -146,10 +154,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 
 <section class="hero" id="start">
   <div class="wrap">
-    <h1>PLANTOM</h1>
+    <h1>PL<span class="gold-letter">A</span>NTOM</h1>
     <p class="sub">Steuerungsbüro</p>
     <div class="rule"></div>
-    <p class="lead">Bauleitung · Projektsteuerung · Sanierung · CAD-Planung · Koordination von Bauprojekten</p>
+    <h2 class="hero-slogan"> Ihr Bauvorhaben. Meine Verantwortung. Gemeinsam zum Ziel.</h2>
+    <p class="lead">Professionelle Planung, Bauleitung und Projektsteuerung – zuverlässig, strukturiert und persönlich. </p>
     <div class="actions">
       <a class="btn" href="#kontakt">Projekt anfragen</a>
       <a class="btn ghost" href="#projekte">Projekte ansehen</a>
