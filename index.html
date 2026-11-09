@@ -1,15 +1,25 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <title>PLANTOM Steuerungsbüro – Bauleitung & Projektsteuerung</title>
-<meta name="description" content="plAntom Steuerungsbüro: Bauleitung, Projektsteuerung, Sanierung, CAD-Planung und Koordination von Bauprojekten.">
-<style>
-/* ===== Design-Tokens: zentral anpassen ===== */
+<meta name="description" content="PLANTOM Steuerungsbüro: Bauleitung, Projektsteuerung, Sanierung, CAD-Planung und Koordination von Bauprojekten.">
+<!-- Vorschau für WhatsApp und soziale Netzwerke -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="PLANTOM Steuerungsbüro">
+<meta property="og:description" content="Bauleitung, Projektsteuerung und Sanierung – zuverlässig, strukturiert und persönlich.">
+<meta property="og:url" content="https://plantom.de/">
+<meta property="og:image" content="https://plantom.de/bilder/social-preview.png">
+<link rel="icon" type="image/png" href="./bilder/favicon.png">
+<style> @font-face {
+    font-family: 'Montserrat';
+    src: url('./fonts/Montserrat-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;}
+
 :root{
   --bg:#0a0a0b; --surface:#141416; --surface2:#1b1b1e; --line:#2a2a2e;
   --text:#d5d8dd; --muted:#8e939b; --silver:linear-gradient(180deg,#fff 0%,#d9dce1 45%,#8d929a 100%);
@@ -37,8 +47,11 @@ p{margin:0 0 1rem}
 /* Navigation */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(10,10,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+header .nav {width: 100%;max-width: none;padding-left: 30px;padding-right: 30px;}
 .logo{font-weight:700;letter-spacing:.28em;text-decoration:none;color:#fff;font-size:1rem}
 .logo i{color:var(--gold);font-style:normal}
+.logo {display: flex;align-items: center;gap: 12px;}
+.nav-logo {width: 36px;height: 36px;object-fit: contain;flex-shrink: 0;}
 .menu{display:flex;gap:2rem;align-items:center}
 .menu a{text-decoration:none;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;color:var(--muted);padding:.4rem 0;border-bottom:1px solid transparent;transition:.2s}
 .menu a:hover{color:var(--gold2);border-color:var(--gold)}
@@ -65,7 +78,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rg
 .hero .rule{width:90px;height:2px;background:var(--gold);margin:1.8rem auto}
 .hero p.lead{margin-inline:auto}
 .actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
-.hero-slogan { font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 400; color: #d5d8dd; text-align:center; letter-spacing: 0.06em; line-height:1.6; margin: 1.5rem auto 1rem; max-width: 750px; 
+.hero-slogan { font-size: clamp(1.3rem,2.5vw,1.8rem); font-weight: 400; color: #d5d8dd; text-align:center; letter-spacing: 0.06em; line-height:1.6; margin: 1.5rem auto 1rem; max-width: 750px; 
   -webkit-text-fill-color:#d5d8dd; text-transform:none;font-family: 'Montserrat', sans-serif;}
 .hero-slogan::after {display:none;}
 .hero .lead {font-size: 1rem; color: #9299a3; max-width: 650px; margin: 0 auto; line-height: 1.7;}
@@ -81,7 +94,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rg
 .service-columns {display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: start;}
 .service-group{margin-top:3.5rem;}
 .service-group-title{font-size:1rem;font-weight:600;color:#c9a24b;margin-bottom:1rem;padding-bottom:1rem; letter-spacing:.15em; border-bottom: 1px solid #c9a24b;}
-.service-item {display: grid; grid-template-columns: 45px 1 fr; gap: 1rem; align-items: start; padding: 1.2rem 0; border-bottom: 1px solid #303036; transition: 0.3s ease;}
+.service-item {display: grid; grid-template-columns: 45px 1fr; gap: 1rem; align-items: start; padding: 1.2rem 0; border-bottom: 1px solid #303036; transition: 0.3s ease;}
 .service-item:hover {padding-left: 10px; border-color: #c9a24b; }
 .service-number {font-size: 1.8rem; font-weight: 800; line-height: 1; color: #777d86;}
 .service-item h4 { margin: 0 0 0.5rem; color: #ffffff; font-size: 1rem; text-transform: uppercase; letter-spacing: .03em; }
@@ -109,7 +122,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rg
 .about-right .portrait {width: 100%; max-width: 380px; margin: 0 auto;}
 .about-stats {display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; width: 100%; max-width: 380px; margin: 35px auto 0;}
 .stat-card {background:#141416; border:1px solid #303036; border-radius:12px; padding:18px 6px; text-align:center;}
-.stat-card strong {display:block; font-size:clamp (1.4rem, 2.5vw, 2.2rem); color:#c9a24b; font-weight:800;}
+.stat-card strong {display:block; font-size:clamp(1.4rem,2.5vw,2.2rem); color:#c9a24b; font-weight:800;}
 .stat-card span {display:block; font-size:.75rem; color:#b8bdc5; line-height:1.4;}
 
 /* Projekte: Vorher-Nachher */
@@ -140,7 +153,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#start">PL<i>A</i>NTOM</a>
+    <a class="logo" href="#start">
+    <img src="./bilder/favicon.png" alt="PLANTOM Logo" class="nav-logo">
+    <span>PL<i>A</i>NTOM</span> </a>
     <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">☰</button>
     <nav class="menu" id="menu" aria-label="Hauptnavigation">
       <a href="#ueber-mich">Über mich</a>
@@ -157,8 +172,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
     <h1>PL<span class="gold-letter">A</span>NTOM</h1>
     <p class="sub">Steuerungsbüro</p>
     <div class="rule"></div>
-    <h2 class="hero-slogan"> Ihr Bauvorhaben. Meine Verantwortung. Gemeinsam zum Ziel.</h2>
-    <p class="lead">Professionelle Planung, Bauleitung und Projektsteuerung – zuverlässig, strukturiert und persönlich. </p>
+    <p class="hero-slogan"> Ihr Bauvorhaben. Meine Verantwortung. Gemeinsam zum Ziel.</p>
+    <p class="lead">Professionelle Planung, Bauleitung und Projektsteuerung – zuverlässig, strukturiert und persönlich.  </p>
     <div class="actions">
       <a class="btn" href="#kontakt">Projekt anfragen</a>
       <a class="btn ghost" href="#projekte">Projekte ansehen</a>
@@ -172,12 +187,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
       <h2>Über mich</h2>
       <p class="about-subtitle">20 Jahre Bauerfahrung. Ein Ansprechpartner für Ihr Projekt.</p>
       <p class="about-text"> Mein Name ist <b>Artjom Stepanov</b>. Seit rund <b>20 Jahren</b> bin ich im Bauwesen tätig, vom Fenstereinbau über die Altbausanierung bis zur Bauleitung komplexer Projekte.</p>
-      <p> Mit <strong>plAntom</strong> unterstütze ich Sie bei der Planung, Koordination und erfolgreichen Umsetzung ihrer Bauvorhaben.</p>
+      <p> Mit <strong>PLANTOM</strong> unterstütze ich Sie bei der Planung, Koordination und erfolgreichen Umsetzung Ihrer Bauvorhaben.</p>
       <h3 class="about-list-title"> Was Sie von mir erwarten können:</h3>
       <ul class="checks">
         <li><strong>Erfahrung aus der Praxis </strong>– Rund 20 Jahre im Bauwesen</li>
         <li><strong>Alles aus einer Hand </strong>– Planung, Bauleitung und Koordination</li>
-        <li><strong>Termine und Kosten im Blick </strong>– Struktuierte Projektsteuerung</li>
+        <li><strong>Termine und Kosten im Blick </strong>– Strukturierte Projektsteuerung</li>
         <li><strong>Persönliche Betreuung </strong>– Ihr Ansprechpartner für alle Projektphasen</li>
       </ul>
     </div>
