@@ -352,9 +352,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
       <h2>Kontakt</h2>
       <p class="lead" style="margin-top:1.4rem">Schildern Sie mir kurz Ihr Vorhaben – ich melde mich zeitnah.</p>
       <address>
-        PLANTOM Steuerungsbüro<br>[Straße Nr.], [PLZ Ort]<br>
-        Tel.: <a href="tel:+49000000000">[Telefonnummer]</a><br>
-        E-Mail: <a href="mailto:info@example.de">[info@ihre-domain.de]</a>
+        <strong>PLANTOM Steuerungsbüro</strong><br>
+    Inhaber: Artjom Stepanov<br>
+    Im Schiefer 35<br>
+    53577 Neustadt (Wied)<br><br>
+
+        Telefon: <a href="tel:+4926839488223">02683 9488223</a><br>
+
+    Mobil: <a href="tel:+4915233534728">01523 3534728</a><br>
+        E-Mail: <a href="mailto:info@plantom.de">info@plantom.de</a>
       </address>
     </div>
     <div class="card">
@@ -378,7 +384,7 @@ bg.onclick=()=>{bg.setAttribute('aria-expanded',menu.classList.toggle('open'))};
 menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');bg.setAttribute('aria-expanded',false)});
 document.querySelectorAll('.ba input').forEach(i=>{const s=()=>i.parentNode.style.setProperty('--p',i.value+'%');i.oninput=s;s()});
 document.getElementById('y').textContent=new Date().getFullYear();
-document.getElementById('send').onclick=()=>{location.href='mailto:info@example.de?subject='+encodeURIComponent('Anfrage über die Website')+'&body='+encodeURIComponent(document.getElementById('m').value+'\n\n'+document.getElementById('n').value)};
+document.getElementById('send').onclick=()=>{location.href='mailto:info@plantom.de?subject='+encodeURIComponent('Anfrage über die Website')+'&body='+encodeURIComponent(document.getElementById('m').value+'\n\n'+document.getElementById('n').value)};
 </script>
 </body>
 </html>
