@@ -8,73 +8,254 @@
     <title>Datenschutzerklärung | plAntom Steuerungsbüro</title>
 
     <style>
-        body {
-            background: #0a0a0b;
-            color: #d5d8dd;
-            font-family: Arial, sans-serif;
-            line-height: 1.8;
-            margin: 0;
-        }
+        *,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 
-        .container {
-            max-width: 850px;
-            margin: 80px auto;
-            padding: 0 25px;
-        }
+body {
+    margin: 0;
 
-        h1 {
-            color: #c9a24b;
-            font-size: clamp(1.8rem, 5vw, 2.5rem);
-        }
+    background:
+        linear-gradient(
+            rgba(17, 18, 20, 0.88),
+            rgba(17, 18, 20, 0.88)
+        ),
+        url("./bilder/beton-hintergrund.jpeg");
 
-        h2 {
-            color: #ffffff;
-            font-size: 1.3rem;
-            margin-top: 35px;
-        }
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 
-        h3 {
-            color: #c9a24b;
-            font-size: 1.1rem;
-            margin-top: 25px;
-        }
+    color: #d5d8dd;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+}
 
-        p {
-            margin-bottom: 18px;
-        }
+/* Hauptcontainer */
 
-        a {
-            color: #c9a24b;
-            text-decoration: none;
-        }
+.container {
+    width: calc(100% - 40px);
+    max-width: 1100px;
 
-        a:hover {
-            text-decoration: underline;
-        }
+    margin: 60px auto;
+    padding: 50px 55px;
 
-        li {
-            margin-bottom: 12px;
-        }
+    background: rgba(27, 28, 31, 0.96);
 
-        li strong {
-            color: #c9a24b;
-        }
+    border: 1px solid #35363a;
+    border-radius: 10px;
+}
 
-        ul {
-            padding-left: 25px;
-            margin-bottom: 30px;
-        }
+/* =====================================
+   ÜBERSCHRIFTEN
+   ===================================== */
 
-        .back {
-            display: inline-block;
-            margin-bottom: 30px;
-        }
+/* DATENSCHUTZERKLÄRUNG */
 
-        .date {
-            color: #8e939b;
-            font-size: 0.9rem;
-            margin-top: 40px;
-        }
+h1 {
+    color: #c9a24b;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.25;
+
+    margin: 35px 0 50px;
+    overflow-wrap: anywhere;
+}
+
+/* Goldener Strich */
+
+h1::after {
+    content: "";
+    display: block;
+
+    width: 64px;
+    height: 2px;
+
+    background: #c9a24b;
+
+    margin-top: 18px;
+}
+
+/* Nummerierte Hauptabschnitte */
+
+h2 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.4;
+
+    margin-top: 45px;
+    margin-bottom: 22px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #35363a;
+}
+
+/* Kleiner grüner Akzent an Hauptabschnitten */
+
+h2::before {
+    content: "";
+    display: inline-block;
+
+    width: 3px;
+    height: 18px;
+
+    background: #91A64B;
+
+    margin-right: 12px;
+    vertical-align: -2px;
+}
+
+/* Unterüberschriften */
+
+h3 {
+    color: #D6BF88;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    margin-top: 32px;
+    margin-bottom: 16px;
+}
+
+/* =====================================
+   TEXTE
+   ===================================== */
+
+p {
+    margin: 0 0 22px;
+    line-height: 1.9;
+}
+
+/* Aufzählungen */
+
+ul {
+    padding-left: 25px;
+    margin: 20px 0 30px;
+}
+
+li {
+    margin-bottom: 13px;
+    line-height: 1.8;
+}
+
+/* Wichtige Begriffe */
+
+li strong {
+    color: #D6BF88;
+    font-weight: 600;
+}
+
+/* =====================================
+   LINKS
+   ===================================== */
+
+a {
+    color: #91A64B;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #c9a24b;
+    text-decoration: underline;
+}
+
+/* =====================================
+   ZURÜCK-BUTTON
+   ===================================== */
+
+.back {
+    display: inline-block;
+
+    padding: 10px 18px;
+    margin-bottom: 25px;
+
+    color: #91A64B;
+
+    border: 1px solid #515a3b;
+    border-radius: 5px;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.back:hover {
+    color: #c9a24b;
+
+    border-color: #c9a24b;
+
+    background: rgba(201, 162, 75, 0.06);
+
+    text-decoration: none;
+}
+
+/* =====================================
+   DATUM
+   ===================================== */
+
+.date {
+    color: #8e939b;
+    font-size: 0.9rem;
+
+    margin-top: 50px;
+    padding-top: 20px;
+
+    border-top: 1px solid #35363a;
+}
+
+/* =====================================
+   SMARTPHONE
+   ===================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: calc(100% - 20px);
+        margin: 15px auto;
+
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+        margin-top: 20px;
+        margin-bottom: 35px;
+    }
+
+    h2 {
+        font-size: 1.1rem;
+        margin-top: 35px;
+    }
+
+    h3 {
+        font-size: 1rem;
+    }
+
+    p,
+    li {
+        line-height: 1.8;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a,
+    .back {
+        transition: none;
+    }
+}
     </style>
 </head>
 
@@ -96,7 +277,7 @@ im Zusammenhang mit dieser Website ist:
 </p>
 
 <p>
-plAntom Steuerungsbüro<br>
+Plantom Steuerungsbüro<br>
 Inhaber: Artjom Stepanov<br>
 Im Schiefer 35<br>
 53577 Neustadt (Wied)<br>

@@ -21,9 +21,9 @@
     font-display: swap;}
 
 :root{
-  --bg:#0a0a0b; --surface:#141416; --surface2:#1b1b1e; --line:#2a2a2e;
+  --bg:#111214; --surface:#1b1c1f; --surface2:#242528; --line:#35363a;
   --text:#d5d8dd; --muted:#8e939b; --silver:linear-gradient(180deg,#fff 0%,#d9dce1 45%,#8d929a 100%);
-  --gold:#c9a24b; --gold2:#e6c878; --gold-ink:#16120a;
+  --gold:#c9a24b; --gold2:#e6c878; --gold-ink:#16120a; --green:#91A64B;
   --radius:10px; --maxw:1120px; --gap:clamp(1rem,2.5vw,1.75rem);
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   color-scheme:dark; box-sizing:border-box;
@@ -45,7 +45,16 @@ p{margin:0 0 1rem}
 .gold{color:var(--gold)}
 
 /* Navigation */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(10,10,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header {position: sticky;top: env(safe-area-inset-top, 0px);z-index: 50; background: #1b1c1f;border-bottom: 2.5px solid #697D32; isolation: isolate;}
+
+header::before { content: "";position: absolute;inset: 0;background-image: radial-gradient(
+            ellipse at center,
+            rgba(0, 0, 0, 0.65) 0%,
+            rgba(0, 0, 0, 0.78) 60%,
+            rgba(0, 0, 0, 0.82) 100%),
+        url("./bilder/beton-hintergrund.jpeg");
+    background-size: cover;background-position: center;filter: blur(1px);transform: scale(1.03); z-index: -1;pointer-events: none;overflow: hidden;}
+
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 header .nav {width: 100%;max-width: none;padding-left: 30px;padding-right: 30px;}
 .logo{font-weight:700;letter-spacing:.28em;text-decoration:none;color:#fff;font-size:1rem}
@@ -53,8 +62,8 @@ header .nav {width: 100%;max-width: none;padding-left: 30px;padding-right: 30px;
 .logo {display: flex;align-items: center;gap: 12px;}
 .nav-logo {width: 36px;height: 36px;object-fit: contain;flex-shrink: 0;}
 .menu{display:flex;gap:2rem;align-items:center}
-.menu a{text-decoration:none;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;color:var(--muted);padding:.4rem 0;border-bottom:1px solid transparent;transition:.2s}
-.menu a:hover{color:var(--gold2);border-color:var(--gold)}
+.menu a{text-decoration: none;text-transform: uppercase;letter-spacing: .16em;font-size: .78rem;color: #ffffff;padding: .4rem 0;border-bottom: 1px solid transparent;transition: .2s;}
+.menu a:hover{color: #d4af55;border-color: #697D32;}
 .burger{display:none;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:var(--radius);padding:.45rem .7rem;font-size:1.1rem;cursor:pointer}
 @media (max-width:760px){
   .burger{display:block}
@@ -70,12 +79,12 @@ header .nav {width: 100%;max-width: none;padding-left: 30px;padding-right: 30px;
 .btn.ghost:hover{background:rgba(201,162,75,.1)}
 
 /* Hero */
-.hero{min-height:88vh;display:grid;align-items:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#232326 0%,var(--bg) 65%)}
-.hero::before{content:"";position:absolute;inset:0;opacity:.06;background:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 80px)}
+.hero{min-height:88vh;display:grid;align-items:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#303132 0%,#222426 40%,#111214 85%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.035;background:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 80px); pointer-events:none;}
 .hero .wrap{position:relative}
 .hero h1{margin:0;font-size:clamp(3rem,15vw,9.5rem);font-weight:800;letter-spacing:.08em;line-height:1;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(0,0,0,.6))}
 .hero .sub{margin:1.2rem 0 0;color:var(--gold);text-transform:uppercase;letter-spacing:.5em;font-size:clamp(.7rem,2vw,1rem)}
-.hero .rule{width:90px;height:2px;background:var(--gold);margin:1.8rem auto}
+.hero .rule{width:90px;height:2px;background:var(--green);margin:1.8rem auto}
 .hero p.lead{margin-inline:auto}
 .actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
 .hero-slogan { font-size: clamp(1.3rem,2.5vw,1.8rem); font-weight: 400; color: #d5d8dd; text-align:center; letter-spacing: 0.06em; line-height:1.6; margin: 1.5rem auto 1rem; max-width: 750px; 
@@ -91,14 +100,15 @@ header .nav {width: 100%;max-width: none;padding-left: 30px;padding-right: 30px;
 .card p{color:var(--muted);margin:0}
 .ico{font-size:1.5rem;color:var(--gold);margin-bottom:.9rem;display:block}
 .alt{background:var(--surface);border-block:1px solid var(--line)}
+#leistungen {background:linear-gradient( rgba(30, 31, 33, 0.94), rgba(30, 31, 33, 0.94) ), url("./bilder/beton-hintergrund.jpeg"); background-size: cover;background-position: center;}
 .service-columns {display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: start;}
 .service-group{margin-top:3.5rem;}
-.service-group-title{font-size:1rem;font-weight:600;color:#c9a24b;margin-bottom:1rem;padding-bottom:1rem; letter-spacing:.15em; border-bottom: 1px solid #c9a24b;}
+.service-group-title{font-size:1rem;font-weight:600;color:var(--green);margin-bottom:1rem;padding-bottom:1rem; letter-spacing:.15em; border-bottom: 1px solid var(--green);}
 .service-item {display: grid; grid-template-columns: 45px 1fr; gap: 1rem; align-items: start; padding: 1.2rem 0; border-bottom: 1px solid #303036; transition: 0.3s ease;}
 .service-item:hover {padding-left: 10px; border-color: #c9a24b; }
-.service-number {font-size: 1.8rem; font-weight: 800; line-height: 1; color: #777d86;}
+.service-number {font-size: 1.8rem; font-weight: 800; line-height: 1; color: #a5abb5;}
 .service-item h4 { margin: 0 0 0.5rem; color: #ffffff; font-size: 1rem; text-transform: uppercase; letter-spacing: .03em; }
-.service-item p { margin: 0; color: #b8bdc5; font-size: 0.9rem; line-height: 1.5; max-width: 650px; }
+.service-item p { margin: 0; color: #e0e2e5; font-size: 0.9rem; line-height: 1.5; max-width: 650px; }
 @media (max-width: 800px) {
   .service-columns {grid-template-columns: 1fr; gap: 1rem;}
   .service-item { grid-template-columns: 45px 1fr; gap: 1rem; padding: 1.5rem 0; }
@@ -114,7 +124,7 @@ header .nav {width: 100%;max-width: none;padding-left: 30px;padding-right: 30px;
 .about-list-title{font-size:1.15rem;font-weight:600;color:#ffffff;margin-top:2rem;margin-bottom:.1rem; letter-spacing:.02em}
 .checks{list-style:none;padding:0;margin:1.2rem 0 0}
 .checks li{position:relative;padding-left:1.6rem;margin-bottom:.6rem;font-size: 1rem; line-height:1.7; color: #e2e3e6; margin-bottom: 0.9rem}
-.checks li::before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:.7rem;top:.3rem}
+.checks li::before{content:"◆";position:absolute;left:0;color:var(--green);font-size:.7rem;top:.3rem}
 .checks strong {color: #ffffff; font-weight: 600; }
 .about-subtitle{ font-size:1.4rem; font-weight:600; color: #c9a24b; margin-top: 1.5rem; margin-bottom: 1.2rem; line-height:1.4;}
 .about-text{ font-size:1.05rem; color: #b8bdc5; line-height:1.8; margin-bottom: 1.2rem;}
@@ -122,16 +132,17 @@ header .nav {width: 100%;max-width: none;padding-left: 30px;padding-right: 30px;
 .about-right .portrait {width: 100%; max-width: 380px; margin: 0 auto;}
 .about-stats {display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; width: 100%; max-width: 380px; margin: 35px auto 0;}
 .stat-card {background:#141416; border:1px solid #303036; border-radius:12px; padding:18px 6px; text-align:center;}
-.stat-card strong {display:block; font-size:clamp(1.4rem,2.5vw,2.2rem); color:#c9a24b; font-weight:800;}
+.stat-card strong {display:block; font-size:clamp(1.4rem,2.5vw,2.2rem); color:var(--green); font-weight:800;}
 .stat-card span {display:block; font-size:.75rem; color:#b8bdc5; line-height:1.4;}
 .portrait-logo {display: block;width: 100%;height: 100%;object-fit: contain;border-radius: 8px;}
 
 /* Projekte: Vorher-Nachher */
 .proj {padding: 0;overflow: hidden;}
 .proj .body {padding: 1.2rem 1.4rem 1.5rem;}
-.proj .tag {color: var(--gold);text-transform: uppercase;letter-spacing: .18em;font-size: .7rem;}
+.proj .tag {color: var(--green);text-transform: uppercase;letter-spacing: .18em;font-size: .7rem;}
+#projekte .wrap {width: min(100% - 3rem, 1380px);max-width: 1380px;}
 /* Vorher-Nachher-Vergleich */
-.ba {--p: 50%;position: relative;aspect-ratio: 4/3;overflow: hidden;background: #222;}
+.ba {--p: 50%;position: relative;aspect-ratio: 5/4;overflow: hidden;background: #222;}
 .ba .l {position: absolute;inset: 0;display: grid;place-items: center;font-size: .8rem;letter-spacing: .3em;text-transform: uppercase;color: #fff;}
 
 /* Vorher-Bild */
@@ -149,24 +160,28 @@ header .nav {width: 100%;max-width: none;padding-left: 30px;padding-right: 30px;
 .ba input {position: absolute;inset: 0;width: 100%;height: 100%;opacity: 0;cursor: ew-resize;margin: 0;z-index: 4;}
 /* ===== ECHTE BADEZIMMERBILDER ===== */
 
-.bad-projekt .before {background-image: url("./bilder/Projekte/Bausanierung.fam.vorher.jpeg");background-size: cover;background-position: center;background-repeat: no-repeat;}
-.bad-projekt .after {background-image: url("./bilder/Projekte/Bausanierung.fam.nachher.jpeg");background-size: cover;background-position: center;background-repeat: no-repeat;}
+.bad-projekt .before {background-image: url("./bilder/Projekte/Bausanierung.fam.vorher.webp");background-size: cover;background-position: center;background-repeat: no-repeat;}
+.bad-projekt .after {background-image: url("./bilder/Projekte/Bausanierung.fam.nachher.webp");background-size: cover;background-position: center;background-repeat: no-repeat;}
 /* Garagenprojekt */
-.garage-projekt .before {background-image: url("./bilder/Projekte/Projekt Garage vorher.jpg");background-size: cover;background-position: center;background-repeat: no-repeat;}
-.garage-projekt .after {background-image: url("./bilder/Projekte/Projekt Garage nachher.jpg");background-size: cover;background-position: center;background-repeat: no-repeat;}
+.garage-projekt .before {background-image: url("./bilder/Projekte/Projekt Garage vorher.webp");background-size: cover;background-position: center;background-repeat: no-repeat;}
+.garage-projekt .after {background-image: url("./bilder/Projekte/Projekt Garage nachher.webp");background-size: cover;background-position: center;background-repeat: no-repeat;}
 /* ===== AUSSENANLAGE ===== */
-.aussenanlage-projekt .before {background-image: url("./bilder/Projekte/Außenanlage, Familie, P. Vorher.jpg");background-size: cover;background-position: center;background-repeat: no-repeat;}
-.aussenanlage-projekt .after {background-image: url("./bilder/Projekte/Außenanlage, Familie, P. Nachher.jpg");background-size: cover;background-position: center;background-repeat: no-repeat;}
+.aussenanlage-projekt .before {background-image: url("./bilder/Projekte/Außenanlage, Familie, P. Vorher.webp");background-size: cover;background-position: center;background-repeat: no-repeat;}
+.aussenanlage-projekt .after {background-image: url("./bilder/Projekte/Außenanlage, Familie, P. Nachher.webp");background-size: cover;background-position: center;background-repeat: no-repeat;}
 
 /* Kontakt */
 .contact address{font-style:normal;margin:1.4rem 0;color:var(--muted)}
 .contact address a{color:var(--gold2);text-decoration:none}
-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
-.fld{width:100%;padding:.8rem;margin:.4rem 0 1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:4px;color:var(--text);font:inherit}
-.fld:focus{outline:none;border-color:var(--gold)}
+.contact address strong {color:var(--text);}
+label{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;color:var(--green)}
+.contact .fld {width: 100%;padding: .8rem;margin: .4rem 0 1.1rem;background: #222326;border: 1px solid #3a3b3e;border-radius: 4px;color: var(--text);font: inherit;}
+.contact .fld:focus{outline:none;border-color:var(--gold)}
+.contact .card {border-color:#49443a}
+.contact .card:hover {border-color:#6b8067;transform: none;}
 footer{border-top:1px solid var(--line);padding:1.6rem 0;font-size:.85rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
